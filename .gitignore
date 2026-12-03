@@ -10,3 +10,15 @@ node_modules/
 *.sqlite3
 *.sqlite3-*
 *.log
+
+# Tài liệu và công cụ giữ riêng trên máy
+/AGENTS.md
+/Bandstep-Background.js
+/DANG-NHAP-MANG-XA-HOI.md
+/HOMEPAGE_REVIEW.md
+/Khoi-dong-Bandstep.ps1
+/Mo-Bandstep.cmd
+/PROGRESS.md
+/Quan-ly-vai-tro.mjs
+/README.md
+/ROADMAP.md

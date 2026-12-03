@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { createHash, randomBytes, randomUUID, scryptSync } from 'node:crypto';
 import { once } from 'node:events';
+import { existsSync } from 'node:fs';
 import { mkdtemp, readdir, rmdir, unlink } from 'node:fs/promises';
 import { createServer } from 'node:net';
 import { tmpdir } from 'node:os';
@@ -276,12 +277,17 @@ test('Giữ nguyên tài khoản giáo viên, phiên và lớp cũ khi đổi c�
   } finally {
     migrated.close();
   }
-  const roleUpdate = spawn(process.execPath, ['Quan-ly-vai-tro.mjs', 'set', userId, 'admin'], {
-    cwd: project, env: { ...process.env, BANDSTEP_DATA_DIR: server.directory }, stdio: 'ignore', windowsHide: true
+  const roleTool = join(project, 'Quan-ly-vai-tro.mjs');
+  await t.test('Đổi quyền bằng công cụ quản trị làm hết hiệu lực phiên cũ', {
+    skip: existsSync(roleTool) ? false : 'Công cụ quản trị chỉ có trên máy chủ dự án.'
+  }, async () => {
+    const roleUpdate = spawn(process.execPath, [roleTool, 'set', userId, 'admin'], {
+      cwd: project, env: { ...process.env, BANDSTEP_DATA_DIR: server.directory }, stdio: 'ignore', windowsHide: true
+    });
+    const [exitCode] = await once(roleUpdate, 'exit');
+    assert.equal(exitCode, 0);
+    assert.equal((await auth(server.request, 'session', undefined, login.cookie)).data.user, null);
+    const admin = await auth(server.request, 'login', { method: 'email', identifier: 'giaovien-cu', password });
+    assert.equal(admin.data.user.role, 'admin');
   });
-  const [exitCode] = await once(roleUpdate, 'exit');
-  assert.equal(exitCode, 0);
-  assert.equal((await auth(server.request, 'session', undefined, login.cookie)).data.user, null);
-  const admin = await auth(server.request, 'login', { method: 'email', identifier: 'giaovien-cu', password });
-  assert.equal(admin.data.user.role, 'admin');
 });
