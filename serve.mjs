@@ -8,11 +8,13 @@ import { createInterface } from 'node:readline';
 import { DatabaseSync } from 'node:sqlite';
 import { setTimeout as delay } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
-import { createAccountsApi } from './account-server.mjs';
-import { HttpError, sendJson } from './api-http.mjs';
-import { createClassroomApi } from './classroom-server.mjs';
-import { createSocialLogin, isSocialCallback } from './social-login.mjs';
-import { createSocialProviders } from './social-providers.mjs';
+import { createAccountsApi } from './src/account-server.mjs';
+import { HttpError, sendJson } from './src/api-http.mjs';
+import { createClassroomApi } from './src/classroom-server.mjs';
+import { createSocialLogin, isSocialCallback } from './src/social-login.mjs';
+import { createSocialProviders } from './src/social-providers.mjs';
+
+const publicDirectory = new URL('./public/', import.meta.url);
 
 const files = new Map([
   ['index.html', 'text/html; charset=utf-8'],
@@ -150,7 +152,7 @@ function serveStatic(request, response, pathname) {
     return;
   }
 
-  const stream = createReadStream(new URL(filename, import.meta.url));
+  const stream = createReadStream(new URL(filename, publicDirectory));
   stream.once('error', () => response.writeHead(404).end('Không tìm thấy nội dung.'));
   stream.once('open', () => {
     const headers = { 'Content-Type': contentType, 'Cache-Control': 'no-cache', 'X-Content-Type-Options': 'nosniff' };

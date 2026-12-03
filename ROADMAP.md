@@ -64,7 +64,7 @@ Mở [dịch vụ](http://127.0.0.1:4173/#dich-vu-ielts), [giáo viên](http://1
 
 ## Kiểm tra trong trình duyệt
 
-1. Truy cập [Bandstep trên máy](http://127.0.0.1:4173/). Nếu chưa bật tự khởi động, có thể dùng `Mo-Bandstep.cmd` để mở thủ công.
+1. Truy cập [Bandstep trên máy](http://127.0.0.1:4173/). Nếu chưa bật tự khởi động, chạy `npm run dev` theo [README.md](README.md) hoặc dùng `Mo-Bandstep.cmd`.
 2. Chọn **Đăng ký**. Thử tạo một tài khoản bằng email hoặc số điện thoại. Có thể thử một lần bỏ trống họ tên, nhập sai định dạng hoặc nhập hai mật khẩu khác nhau để xem thông báo dưới ô tương ứng. Dùng một tài khoản thử riêng nếu muốn thử cả hai phương thức.
 3. Đăng nhập bằng thông tin vừa đăng ký. Sau khi trang chủ mở, kiểm tra tên và avatar đã thay cho hai nút khách. Tải lại trang để xác nhận phiên còn hiệu lực.
 4. Mở ảnh đại diện và vào **Hồ sơ cá nhân** để kiểm tra trạng thái chưa xác minh. Mục **Lớp học của tôi** hiển thị các lớp đã ghi danh hoặc đang phụ trách. Bạn có thể đổi mật khẩu của tài khoản thử trong **Cài đặt tài khoản** bằng mật khẩu hiện tại.

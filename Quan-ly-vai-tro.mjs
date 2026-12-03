@@ -2,7 +2,7 @@ import { existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { fileURLToPath } from 'node:url';
-import { ensureAccountSchema } from './account-schema.mjs';
+import { ensureAccountSchema } from './src/account-schema.mjs';
 
 const [command, id, role, ...extra] = process.argv.slice(2);
 const roles = new Set(['student', 'teacher', 'admin']);

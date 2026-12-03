@@ -81,7 +81,7 @@ async function testServer(t) {
       retryAfter: response.headers.get('retry-after')
     };
   }
-  return { directory, databaseFile, start, stop, request };
+  return { directory, databaseFile, origin, start, stop, request };
 }
 
 function auth(request, action, body, cookie) {
@@ -92,6 +92,31 @@ function expectFields(result, status, fields) {
   assert.equal(result.status, status, JSON.stringify(result.data));
   for (const field of fields) assert.ok(result.data.fieldErrors?.[field], field);
 }
+
+test('Máy chủ vẫn phục vụ giao diện và tài nguyên ở các URL cũ', { timeout: 15_000 }, async t => {
+  const server = await testServer(t);
+  await server.start();
+
+  const homepage = await fetch(server.origin);
+  assert.equal(homepage.status, 200);
+  const html = await homepage.text();
+  assert.match(html, /id="main-content"/);
+  const head = html.split('</head>')[0];
+  const files = [...head.matchAll(/(?:src|href)="\.\/([^"]+)"/g)].map(match => match[1]);
+  assert.ok(files.includes('app.js'));
+  assert.ok(files.includes('assets/__header/bandstep-logo.png'));
+
+  await Promise.all(files.map(async file => {
+    const response = await fetch(new URL(file, server.origin), { method: 'HEAD' });
+    assert.equal(response.status, 200, file);
+    assert.ok(response.headers.get('content-type'), file);
+  }));
+
+  for (const path of ['/src/account-server.mjs', '/package.json']) {
+    const response = await fetch(new URL(path, server.origin), { method: 'HEAD' });
+    assert.equal(response.status, 404, path);
+  }
+});
 
 test('Đăng ký, đăng nhập, lưu phiên, đổi mật khẩu và đăng xuất bằng SQLite', { timeout: 40_000 }, async t => {
   const server = await testServer(t);

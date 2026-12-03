@@ -171,3 +171,10 @@
 - **Đã xác nhận trên Chrome desktop.** Tải lại Bandstep và quan sát trang lớp cùng Header hiện tại. Mở trực tiếp trang tham chiếu trên Chrome và xác nhận trang báo bảo trì.
 - **Chưa thực hiện.** Đối chiếu kích thước, font và màu của trang mẫu đang chờ trang đó hoạt động lại.
 - **Checkpoint.** `.bandstep-before-live-lessons-20261203` lưu `live-classes.js`, `live-classes.css`, `data.js` và `account.js` trước khi sửa.
+
+## Cấu trúc repository Bandstep
+
+- **Đã hoàn thành.** Gom giao diện và tài nguyên vào `public/`, mô-đun máy chủ vào `src/`. Bổ sung `package.json` và README hướng dẫn chạy từ bản clone hoặc ZIP. URL của các trang và điểm chạy `serve.mjs` vẫn dùng được.
+- **Đã kiểm tra.** `npm test` đạt 3/3, gồm kiểm tra tệp tĩnh ở các URL cũ, luồng tài khoản và dữ liệu lớp cũ. `npm run dev` và `npm start` đều gọi được `serve.mjs`.
+- **Đã kiểm tra bản trên máy.** Nạp lại máy chủ Bandstep đang chạy ngầm và xác nhận trang chủ, JavaScript, CSS, logo và kiểm tra trạng thái trả HTTP 200 trên cổng 4173. Lịch khởi động sử dụng cấu hình cũ.
+- **Checkpoint.** Commit `e045d90` lưu cấu trúc trước thay đổi.
