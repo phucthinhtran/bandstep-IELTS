@@ -1,0 +1,404 @@
+html:has(#resource-view:not([hidden]) .account-register) {
+  scrollbar-gutter: stable;
+  background: #f5f5f5;
+}
+
+.account-register {
+  --register-background: #f5f5f5;
+  --register-navy: #294563;
+  --register-teal: #117d8d;
+  --register-text: #192a39;
+  --register-muted: #626c75;
+  --register-border: #c9c9c9;
+  --register-form-width: 310px;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 36px 0 26px;
+  background: var(--register-background);
+  color: var(--register-text);
+  font-family: Nunito, Helvetica, Arial, sans-serif;
+}
+
+.account-register-brand {
+  display: block;
+  width: fit-content;
+  margin: 0 auto clamp(30px, 4vw, 48px);
+  border-radius: 4px;
+}
+
+.account-register-brand img { width: 65px; height: auto; border-radius: 8px; }
+
+.account-register-title {
+  max-width: min(1120px, calc(100% - 32px));
+  margin: 0 auto clamp(32px, 4.1vw, 50px);
+  color: var(--register-navy);
+  font-family: Montserrat, Helvetica, Arial, sans-serif;
+  font-size: clamp(1.55rem, 2.6vw, 2rem);
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.account-register-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
+  width: min(966px, calc(100% - 24px));
+  margin-inline: auto;
+}
+
+.account-register-main { min-width: 0; }
+
+.account-register-tabs {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(12px, 1.7vw, 19px);
+  min-width: 0;
+  min-height: 29px;
+  padding-inline: 8px;
+}
+
+.account-register-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 29px;
+  padding: 0 0 3px;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  color: var(--register-muted);
+  background: transparent;
+  font-size: clamp(.95rem, 1.5vw, 1.125rem);
+  line-height: 1.18;
+  white-space: nowrap;
+}
+
+.account-register-tab + .account-register-tab { position: relative; }
+.account-register-tab + .account-register-tab::before {
+  position: absolute;
+  inset: 4px auto 4px calc(-1 * clamp(6px, .85vw, 9.5px));
+  width: 1px;
+  background: #d1d1d1;
+  content: '';
+}
+
+.account-register-tab[aria-selected='true'] {
+  border-bottom-color: #26aabc;
+  color: var(--register-teal);
+}
+
+.account-register-tab:hover { color: var(--register-teal); }
+
+.account-register-icon {
+  display: inline-block;
+  font-family: FontAwesome, sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.account-register-form,
+.account-register-switch {
+  width: min(var(--register-form-width), calc(100% - 38px));
+  margin-inline: auto;
+}
+
+.account-register-form { margin-top: 29px; }
+
+.account-register-fields {
+  display: grid;
+  gap: 22px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.account-register-field { display: grid; gap: 7px; min-width: 0; }
+
+.account-register-label {
+  display: block;
+  font-size: .96rem;
+  font-weight: 650;
+  line-height: 22px;
+}
+
+.account-register-input,
+.account-register-country {
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  padding: 8px 15px;
+  border: 1px solid var(--register-border);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--register-text);
+  font-size: .875rem;
+  line-height: 1.35;
+}
+
+.account-register-input::placeholder { color: #727e88; opacity: 1; }
+.account-register-input[aria-invalid='true'] { border-color: #a12639; }
+
+.account-register-checkbox {
+  display: flex;
+  gap: 9px;
+  align-items: start;
+  color: var(--register-text);
+  font-size: .875rem;
+  line-height: 1.55;
+}
+
+.account-register-checkbox input {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  margin: 3px 0 0;
+  accent-color: var(--register-navy);
+}
+
+.account-register-checkbox input[aria-invalid='true'] { outline: 1px solid #a12639; }
+.account-register-checkbox a { color: var(--register-teal); text-underline-offset: 2px; }
+
+.account-register-password { position: relative; }
+.account-register-password .account-register-input { padding-right: 42px; }
+
+.account-register-eye {
+  position: absolute;
+  top: 0;
+  right: 3px;
+  display: grid;
+  place-items: center;
+  width: 39px;
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #68757f;
+  font-size: .94rem;
+}
+
+.account-register-eye:hover { color: var(--register-teal); }
+
+.account-register-phone {
+  display: grid;
+  grid-template-columns: minmax(70px, 85px) minmax(0, 1fr);
+  gap: 12px;
+  align-items: stretch;
+  min-width: 0;
+}
+
+.account-register-country { padding-inline: 9px; }
+
+.account-register-primary {
+  width: 100%;
+  min-height: 40px;
+  padding: 7px 11px;
+  border: 1px solid var(--register-navy);
+  border-radius: 4px;
+  background: var(--register-navy);
+  color: #fff;
+  font-family: Montserrat, Helvetica, Arial, sans-serif;
+  font-size: .875rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.account-register-primary:enabled:hover { background: #19344e; }
+.account-register-primary:disabled { cursor: default; opacity: .72; }
+.account-register-fields:disabled .account-register-input,
+.account-register-fields:disabled .account-register-country { background: #fafafa; }
+
+.account-register-hint,
+.account-register-error {
+  margin: 0;
+  color: var(--register-muted);
+  font-size: .83rem;
+  line-height: 1.5;
+}
+
+.account-register-error { color: #a12639; }
+.account-register-form > .account-register-error:not([hidden]) { margin-block: 10px; }
+
+.account-register-switch {
+  margin-block: 19px 0;
+  color: var(--register-muted);
+  font-size: .9rem;
+  line-height: 1.6;
+}
+
+.account-register-switch a { color: var(--register-navy); font-weight: 750; text-decoration: none; }
+.account-register-switch a:hover { text-decoration: underline; }
+
+.account-register-divider {
+  position: relative;
+  display: grid;
+  place-content: center;
+  background: #ddd;
+}
+
+.account-register-divider span {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border: 1px solid #ddd;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--register-navy);
+  font-size: .88rem;
+  font-weight: 750;
+}
+
+.account-register-social {
+  position: relative;
+  display: grid;
+  align-content: center;
+  justify-self: center;
+  gap: 20px;
+  width: min(var(--register-form-width), calc(100% - 38px));
+}
+
+.account-register-social-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 52px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 4px;
+  color: #fff;
+  font-size: .875rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.account-register-social-button:disabled { cursor: default; opacity: 1; }
+.account-register-social-button:enabled:hover { filter: brightness(.92); }
+.account-register-social-button .account-register-icon { flex-shrink: 0; font-size: 1.3rem; }
+.account-register-social-button.-wechat { background: #25be00; }
+.account-register-social-button.-google { background: #df4930; }
+.account-register-social-button.-facebook { background: #4d77b9; }
+
+.account-register-social-note {
+  position: absolute;
+  inset: calc(50% + 110px) 0 auto;
+  margin: 0;
+  color: var(--register-muted);
+  font-size: .79rem;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.account-register-social-note a { color: var(--register-teal); font-weight: 700; }
+
+.account-register-notice {
+  max-width: min(720px, calc(100% - 40px));
+  margin: 0 auto 24px;
+  padding: 10px 14px;
+  border: 1px solid #c7dae2;
+  border-radius: 6px;
+  background: #eef7fa;
+  color: var(--register-navy);
+  font-size: .87rem;
+  line-height: 1.55;
+  text-align: center;
+}
+
+.account-register-notice p { margin: 0; }
+.account-register-notice a { color: var(--register-teal); font-weight: 700; }
+
+.account-settings {
+  --register-navy: var(--profile-navy);
+  --register-text: var(--profile-navy);
+  --register-muted: var(--profile-muted);
+  --register-border: var(--profile-line);
+  --register-teal: #117d8d;
+}
+
+.account-settings-form { margin-top: 22px; }
+
+.account-profile-details {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 8px 14px;
+  margin: 18px 0;
+  color: var(--profile-muted);
+  font-size: .88rem;
+}
+
+.account-profile-details dt { font-weight: 700; }
+.account-profile-details dd { margin: 0; overflow-wrap: anywhere; }
+.account-profile-verification { display: inline-block; font-size: .82em; }
+
+.account-register :focus-visible { outline: 2px solid var(--register-teal); outline-offset: 3px; }
+.account-register .account-register-input:focus-visible,
+.account-register .account-register-country:focus-visible { outline-offset: 1px; }
+
+.account-login .account-register-grid { position: relative; margin-bottom: 92px; }
+
+.account-register-switch.account-register-recovery-link { margin-top: 11px; }
+
+.account-register-recovery-link a {
+  color: var(--register-teal);
+  font-weight: 500;
+}
+
+.account-login .account-register-switch:not(.account-register-recovery-link) {
+  position: absolute;
+  top: calc(100% + 48px);
+  left: 50%;
+  width: min(100%, 410px);
+  margin: 0;
+  text-align: center;
+  transform: translateX(-50%);
+}
+
+@media (max-width: 760px) {
+  .account-register { padding: 22px 0 30px; }
+  .account-register-brand { margin-bottom: 30px; }
+  .account-register-brand img { width: 62px; }
+  .account-register-title { margin-bottom: 26px; }
+  .account-register-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    width: min(410px, calc(100% - 36px));
+  }
+  .account-register-tabs { gap: 16px; padding-inline: 0; }
+  .account-register-tab { min-height: 42px; }
+  .account-register-form { margin-top: 23px; }
+  .account-register-form,
+  .account-register-social,
+  .account-register-switch { width: 100%; }
+  .account-register-fields { gap: 19px; }
+  .account-register-label { font-size: 1rem; line-height: 23px; }
+  .account-register-input { min-height: 46px; padding-left: 12px; font-size: 1rem; }
+  .account-register-country,
+  .account-register-eye,
+  .account-register-primary { min-height: 46px; }
+  .account-register-switch { margin-top: 16px; }
+  .account-register-divider { height: 1px; margin-block: 15px; }
+  .account-register-divider span { width: 45px; height: 45px; font-size: .84rem; }
+  .account-register-social { gap: 14px; }
+  .account-register-social-button { min-height: 55px; }
+  .account-register-social-note { position: static; margin-top: -3px; }
+  .account-login .account-register-grid { margin-bottom: 0; }
+  .account-login .account-register-switch:not(.account-register-recovery-link) {
+    position: static;
+    width: 100%;
+    margin-top: 15px;
+    text-align: left;
+    transform: none;
+  }
+}
+
+@media (max-width: 350px) {
+  .account-register-tabs { gap: 12px; }
+  .account-register-tab { gap: 4px; font-size: .84rem; }
+}
